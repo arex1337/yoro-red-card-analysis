@@ -276,3 +276,14 @@ The measuring and modelling code was written with Claude, Anthropic's AI model, 
 owner's brief. A second, independent pass recomputed the race from the tracks with its own code; what it changed
 is listed above. The video's narration is read by a synthetic voice from ElevenLabs. If you find a mistake, open
 an issue.
+
+## Licence
+
+- The code is under the MIT licence: see [LICENSE](LICENSE).
+- The data in `data/` and the text of this file and of `METHOD.md` are under
+  [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+  You may copy, change and republish them, also commercially, if you credit the author named in
+  [LICENSE](LICENSE), link to this repository and say if you changed them.
+
+Neither licence covers the match footage, which is not in this repository, or the words quoted from the Laws of
+the Game and from the reports listed under Sources.
