@@ -1,0 +1,35 @@
+# Broadcast footage, and anything that contains its pixels, never enters this repository.
+footage/
+frames/
+stills/
+work/
+
+# Private working notes (the spec, the list of downloaded files) and the narration draft.
+notes/
+script/
+
+# What the commands in README.md write.
+out/
+
+# The narrator's recordings.
+voice/
+
+# Video and audio files of any origin stay out; link to the published video instead.
+*.mkv
+*.mp4
+*.webm
+*.mov
+*.m4a
+*.opus
+*.wav
+*.mp3
+*.flac
+*.aac
+*.ogg
+
+# A key for a paid service is never committed.
+.env
+.env.*
+
+__pycache__/
+*.pyc
