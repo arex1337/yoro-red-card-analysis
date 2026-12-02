@@ -4,12 +4,12 @@ Liverpool v Manchester United, Anfield, 22 November 2026, 8th minute. Leny Yoro 
 Alexander Isak an obvious goal-scoring opportunity. Isak's last touch had sent the ball on towards the
 goalkeeper, Senne Lammens, and the argument since has been whether Isak would have reached it first.
 
-This repository holds the workings behind the video (link to come): where the ball and the players were in
-every frame, measured from the broadcast pictures; a model of the race that never happened; and the code for
-both. It holds no footage.
+This repository holds the workings behind [the video](https://www.youtube.com/watch?v=5qemHMNxvPA): where the ball
+and the players were in every frame, measured from the broadcast pictures; a model of the race that never
+happened; and the code for both. It holds no footage.
 
 The workings for a second incident, Yoro on Schade (Manchester United v Brentford, Old Trafford, 28 November
-2026), are in [`schade/`](schade/).
+2026), are in [`schade/`](schade/), behind [the second video](https://www.youtube.com/watch?v=-EgwqxHSzXU).
 
 ## The finding
 
