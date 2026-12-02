@@ -8,6 +8,9 @@ This repository holds the workings behind the video (link to come): where the ba
 every frame, measured from the broadcast pictures; a model of the race that never happened; and the code for
 both. It holds no footage.
 
+The workings for a second incident, Yoro on Schade (Manchester United v Brentford, Old Trafford, 28 November
+2026), are in [`schade/`](schade/).
+
 ## The finding
 
 - **Not fouled, Isak's body would have been about 1.9 m from the ball when Lammens' gloves reached it.** In 95%
@@ -280,7 +283,8 @@ an issue.
 ## Licence
 
 - The code is under the MIT licence: see [LICENSE](LICENSE).
-- The data in `data/` and the text of this file and of `METHOD.md` are under
+- The data in `data/` and `schade/data/`, and the text of this file, of `METHOD.md` and of `schade/README.md`, are
+  under
   [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
   You may copy, change and republish them, also commercially, if you credit the author named in
   [LICENSE](LICENSE), link to this repository and say if you changed them.

@@ -1,0 +1,13 @@
+{
+ "post_near": [1372.5, 366.0],
+ "post_far": [1068.0, 302.5],
+ "six_near_goal_line": [1630.0, 421.5],
+ "six_near_corner": [1385.0, 477.5],
+ "six_far_corner": [640.0, 306.7],
+ "six_far_goal_line": [866.7, 266.7],
+ "pen_far_goal_line": [520.0, 193.3],
+ "pen_near_corner": [1432.5, 801.0],
+ "arc_near": [728.0, 585.0],
+ "arc_far": [153.0, 413.0],
+ "pen_mark": [716.0, 435.0]
+}
