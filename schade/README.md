@@ -8,10 +8,11 @@ the verdict was a penalty and a second yellow card for Yoro. Keith Hackett, a fo
 penalty but no card, in [Football Insider](https://sports.yahoo.com/articles/where-var-ex-refs-chief-165912218.html),
 which also reports Yoro's earlier booking.
 
-This folder holds the workings behind the second video (link to come): where the ball, the two players and the
-goalkeeper were, measured frame by frame from two cameras, the broadcast's and Brentford's own, low behind the
-goal line; what follows in Law; and the code. It builds on the first incident's code in [`analysis/`](../analysis),
-[`scripts/`](../scripts) and [`video/`](../video), which it uses without editing. It holds no footage.
+This folder holds the workings behind [the second video](https://www.youtube.com/watch?v=-EgwqxHSzXU): where the
+ball, the two players and the goalkeeper were, measured frame by frame from two cameras, the broadcast's and
+Brentford's own, low behind the goal line; what follows in Law; and the code. It builds on the first incident's
+code in [`analysis/`](../analysis), [`scripts/`](../scripts) and [`video/`](../video), which it uses without
+editing. It holds no footage.
 
 **Frames and places.** "Main 26190" is frame 26190 of the broadcast highlights (26190 / 50 s into the upload);
 "pitchside 743" is frame 743 of the 30 s section of the club's film. On a common clock, main = pitchside + 25441,
