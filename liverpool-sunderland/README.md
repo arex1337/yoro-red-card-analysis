@@ -14,11 +14,12 @@ Keith Hackett, a former referees' chief, said the VAR was right, with "no conclu
 the match, Sunderland have said the head of the referees' body, Pro Ref, acknowledged a mistake in the build-up (the
 same Sky Sports article).
 
-This folder holds the workings behind the third video (link to come): how far past the touchline the ball went,
-measured frame by frame on two cameras, the broadcast's main camera high in the stand and the low camera whose replay
-the broadcast held on screen during the check; a second measurement of the same frames, written separately with its
-own code; what follows in Law; and the code. It builds on the first incident's code in [`analysis/`](../analysis),
-[`scripts/`](../scripts) and [`video/`](../video), which it uses without editing. It holds no footage.
+This folder holds the workings behind [the third video](https://www.youtube.com/watch?v=TGzw5U4jt-g): how far
+past the touchline the ball went, measured frame by frame on two cameras, the broadcast's main camera high in the
+stand and the low camera whose replay the broadcast held on screen during the check; a second measurement of the
+same frames, written separately with its own code; what follows in Law; and the code. It builds on the first
+incident's code in [`analysis/`](../analysis), [`scripts/`](../scripts) and [`video/`](../video), which it uses
+without editing. It holds no footage.
 
 **Frames and places.** "Main 379" is frame 379 of Liverpool FC's highlights upload, counted from its first frame
 (379 / 50 s into it, 0:07.58). The low camera's pictures are numbered by the upload frame in which the broadcast shows
@@ -33,8 +34,10 @@ measured on the ground; positive is outside the pitch.
 - **The whole ball was out, by about 4 cm on the main camera and 5 cm on the low one.** At main 379 the ball's centre
   was 15.26 cm past the touchline's outer edge. The separate measurement gives 15.46 cm (15.41 on a camera fit without
   lens distortion), give or take 0.9. The largest ball the Laws allow has a radius of 11.14 cm, so the whole ball was
-  over the whole line by 4.1 to 4.3 cm, more than four times the error. The low camera's held picture gives 16.25 cm
-  (the separate measurement: 16.33), out by about 5 cm; the ball's own size there allows at most 16.6.
+  over the whole line by 4.1 to 4.3 cm, more than four times the error. The low camera's held picture gives 16.07 cm
+  (16.25 in the video, which put the point under the ball's centre a little too low; see "Corrected after the
+  video"), and 16.33 on the separate measurement, which already allowed for that: out by about 5 cm. The ball's own
+  size there allows at most 16.4.
 - **For about a twentieth of a second.** Main 379 and 380 are clearly out (15.3 and 13.3 cm); 378 sits on the
   threshold (11.2 cm, and 11.45 on the separate measurement).
 - **Liverpool touched it last.** The 8 pushed the ball on at main 334 (0:06.68), and it rolled to the line and back
@@ -96,9 +99,10 @@ Measured, and how closely:
 
   The margin, 4.1 to 4.3 cm, is more than four times that. The two refits with the near touchline left out were made
   with a fitting script of the separate measurement's that is not included here.
-- **The low camera's held picture:** 16.25 cm here and 16.33 cm on the separate measurement (16.31 and 16.38 on the
-  picture's two fields). The least certain step is the point on the grass under the ball's centre: a pixel higher
-  reads 15.76 cm, and where the ball's contact shadow is darkest, higher again, about 15.2 cm (the separate
+- **The low camera's held picture:** 16.07 cm here and 16.33 cm on the separate measurement (16.31 and 16.38 on the
+  picture's two fields). The least certain step is the point on the grass under the ball's centre: placed for the
+  camera's angle, about 10° down, it reads 16.07 cm; one radius down, as in the video, 16.25; a pixel higher than
+  that, 15.76; and where the ball's contact shadow is darkest, higher again, about 15.2 cm (the separate
   measurement's reading). Its other tests, in `data/check/variants/`: the line's edges allowed to curve, 15.93; rows
   576 to 640 only, 16.11; edges placed at 0.4 or 0.6, 16.48 and 15.93; the picture turned 1° either way (a goalpost in
   it leans 0.47°), 16.15 and 16.52. Whatever the angle between the picture's row and the line, the ball's own size
@@ -141,6 +145,34 @@ reproduces the separate figures:
 
 With `--outline-scale 1`, its default, `ball_line.py` still gives the first measurement's figures for the main
 camera.
+
+### Corrected after the video
+
+A viewer's comment on the video pointed out that a camera looking down sees the point under the ball's centre inside
+the ball's outline, not at its lowest edge: for a camera looking down at angle a, cos a radii below the centre. The
+main camera's figures already allow for it, as they put the centre on the fitted camera's ray 11 cm up and drop it
+straight down on the pitch; "Why it looked on the line" is the same effect, larger. The low camera's figure did not:
+`var_ratio.py` put the point one radius down (`--cos 1`, its default), and the video's picture of that camera, from
+4:06 to 4:40, draws the row there.
+
+No camera model is fitted to the low camera, but the held picture shows how far down it looks. For a camera with no
+roll looking down at angle a, a ground stripe w wide that crosses the picture's rows at angle t appears d wide across
+itself, where (d / (w s))² = (sin² a + tan² t) / (1 + tan² t), and s is the picture's scale near the ball, which the
+ball, a sphere, gives: 24.57 px for 11 cm. The touchline is 18.04 px across itself and 27.35 px along the ball's row,
+so it crosses the rows at 41.3°, and with w = 12 cm the camera looks down about 10°. Over a line of 12 to 12.25 cm and
+a ball of 10.9 to 11.14 cm, a lies between 0° and 13°; a traced outline that sits inside the true rim, as on the main
+camera, would make it smaller still.
+
+At 10° the point is 0.985 radii down, 0.37 px higher than drawn: 16.07 cm (16.13 at 0.99), against the video's 16.25,
+and at most 16.38 by the ball's size. At 13°, the steepest those ranges allow, it is 0.3 cm less than the video's. The
+separate measurement had already put its point 0.99 radii down (16.33 cm; 16.45 at one radius, 16.27 at 0.985). So
+the low camera reads about 16.1 cm, the ball out by about 5 cm, inside the 15.2 to 16.6 cm under "How sure"; the main
+camera's 15.26 cm is unchanged.
+
+```
+python -I liverpool-sunderland/var_ratio.py work/liverpool-sunderland/frames/inset_all out/var_freeze_1700_cos0985 --frames 1700:1700 --seed 1700,265,511 --line 317.5,540,1,0.744 --signal luma --line-method box --cos 0.985
+python -I liverpool-sunderland/check/var_measure.py out/var_inset_mean.npz out/held_AB_0985.json --field AB --elev-cos 0.985
+```
 
 ## What is here
 
@@ -258,7 +290,8 @@ fitted to it:
   cuts the line's two edges in the ratio of their distances. So along the row through the point under the ball's
   centre, how far that point is past the outer edge can be counted in line widths.
 - **The ball:** a circle fitted ray by ray to its outline, without its shadowed bottom (`ballfit.py`); the point under
-  its centre one radius straight down.
+  its centre `--cos` radii straight down: one in the video and in `data/low_camera.json`, 0.985 for this camera's
+  angle (see "Corrected after the video").
 - **The line:** profiles across the stripe every 3 px along it, each fitted with a sharp-edged band blurred by a
   Gaussian, and a straight line through each edge.
 - **A second ruler:** the ball's own size along the same row bounds the distance past the edge, whatever the angle
@@ -267,8 +300,8 @@ fitted to it:
 On the held picture (frame 1700, in the inset's own pixels): the ball's radius 24.57 px, from 37 of 43 rays; the line
 27.35 px wide along the ball's row (18.04 px across it, from 37 profiles); the point under the centre 1.354 line
 widths past the outer edge, so **16.25 cm** with a 12 cm line; 15.76 cm if the point is a pixel higher; at most
-16.58 cm by the ball's size. The two step pictures read about 11.6 cm (frames 2291 to 2310) and 10.3 cm (2311 to
-2337), the ball nearer the line.
+16.58 cm by the ball's size. With the point 0.985 radii down, 16.07 cm, and at most 16.38. The two step pictures
+read about 11.6 cm (frames 2291 to 2310) and 10.3 cm (2311 to 2337), the ball nearer the line.
 
 ```
 python -I liverpool-sunderland/var_ratio.py work/liverpool-sunderland/frames/inset_all out/var_freeze_1700_luma_box --frames 1700:1700 --seed 1700,265,511 --line 317.5,540,1,0.744 --signal luma --line-method box
@@ -408,8 +441,9 @@ slightly different pixels, and so slightly different figures.
 
 The measuring code was written with Claude, Anthropic's AI model, working to the repository owner's brief. A second
 measurement, written separately with its own code by another Claude agent, checked it and found the two faults
-described under "Corrected along the way"; a separate reading checked the Law. The video's narration is read by a
-synthetic voice from ElevenLabs. If you find a mistake, open an issue.
+described under "Corrected along the way"; a separate reading checked the Law. A viewer's comment on the video found
+a third, smaller one, under "Corrected after the video". The video's narration is read by a synthetic voice from
+ElevenLabs. If you find a mistake, open an issue.
 
 ## Licence
 
