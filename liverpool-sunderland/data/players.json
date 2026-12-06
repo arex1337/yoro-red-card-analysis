@@ -1,0 +1,57 @@
+{
+ "about": "Where players stood, read by eye from the main camera's frames: the point on the grass under each (pixels). For drawing their pieces only; no figure in the film comes from these.",
+ "8": {
+  "334": [
+   1335,
+   777
+  ],
+  "357": [
+   1435,
+   782
+  ],
+  "379": [
+   1550,
+   783
+  ],
+  "400": [
+   1600,
+   746
+  ]
+ },
+ "27": {
+  "334": [
+   1305,
+   758
+  ],
+  "357": [
+   1352,
+   762
+  ],
+  "379": [
+   1435,
+   752
+  ],
+  "400": [
+   1452,
+   745
+  ]
+ },
+ "other": {
+  "334": [
+   1448,
+   678
+  ],
+  "357": [
+   1465,
+   662
+  ],
+  "379": [
+   1505,
+   672
+  ],
+  "400": [
+   1520,
+   662
+  ]
+ }
+}

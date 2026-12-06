@@ -1,0 +1,14 @@
+{
+ "about": "A spare ball lying still by the boards in main-camera frames 341 to 356. Its outline, traced the way the match ball's is, comes out at 0.953 (plus or minus 0.004) of the size the fitted camera predicts for a ball 11 cm in radius, so the match ball's outline is held at 0.953 too. Centre: the mean of the traced ellipses (data/check/shape_spare.json); predicted radius: the mean of rho_model on the first camera fit (data/check/hw_spare_k0.json); the ratio from spare_ball.py.",
+ "frames": [
+  341,
+  356
+ ],
+ "shown": 348,
+ "centre_px": [
+  1035.69,
+  991.34
+ ],
+ "model_r_px": 9.932,
+ "ratio": 0.953
+}

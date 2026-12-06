@@ -1,0 +1,11 @@
+{
+ "pen_far_corner": [163, 189],
+ "pen_far_goal_line": [724, 139],
+ "six_far_corner": [765, 212],
+ "six_near_corner": [1209, 336],
+ "six_near_goal_line": [1401, 306],
+ "pen_near_corner": [1088, 530],
+ "pen_near_goal_line": [1788, 401],
+ "arc_far": [377, 270],
+ "arc_near": [703, 387]
+}

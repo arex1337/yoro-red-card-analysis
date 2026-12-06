@@ -1,0 +1,145 @@
+{
+ "about": "The VAR replay's low camera, as the broadcast held it during the check: pictures cut from the graphic's inset (upload frames, box x0 y0 x1 y1 below), in the inset's own pixels. Lines are x = a + b * y. var_ratio.py with --line-method box --width 12 --radius 11 --threshold 11.14 (data/fits/var_freeze_1700_luma_box.json and var_steps_luma_box.json). The post was read by eye.",
+ "inset_box": [
+  68,
+  262,
+  1256,
+  896
+ ],
+ "held": {
+  "shows": 1700,
+  "ball": {
+   "centre": [
+    264.3197073742129,
+    510.7530561292166
+   ],
+   "radius_px": 24.572494320432213,
+   "rays": 43,
+   "inliers": 37,
+   "outline_rms_px": 0.33118857447913624
+  },
+  "point_under": [
+   264.3197073742129,
+   535.3255504496487
+  ],
+  "outer_edge": [
+   -355.67470640010004,
+   1.2273526719178267,
+   0.6483112089728521
+  ],
+  "inner_edge": [
+   -370.6501142906613,
+   1.3064134769087736,
+   0.7587029064393929
+  ],
+  "profiles": 37,
+  "row_width_px": 27.347861060209823,
+  "across_width_px": 18.038961579720194,
+  "past_outer_edge_cm": 16.2523120185812,
+  "past_if_point_1px_higher_cm": 15.759319621921389,
+  "past_bound_from_ball_size_cm": 16.580617936560614,
+  "beyond_needed_cm": 5.1123120185812,
+  "line_method": "box",
+  "width_cm": 12.0
+ },
+ "steps": [
+  {
+   "frames": [
+    2291,
+    2310
+   ],
+   "median_cm": 11.563591570875191,
+   "shown": 2300,
+   "fit": {
+    "shows": 2300,
+    "ball": {
+     "centre": [
+      265.1745389404558,
+      507.1450835949374
+     ],
+     "radius_px": 23.17576428314995,
+     "rays": 59,
+     "inliers": 42,
+     "outline_rms_px": 0.49568007454342444
+    },
+    "point_under": [
+     265.1745389404558,
+     530.3208478780873
+    ],
+    "outer_edge": [
+     -359.83288072868856,
+     1.227694375280448,
+     0.6410973284301067
+    ],
+    "inner_edge": [
+     -377.09814707880076,
+     1.3113143730440289,
+     0.7763003270715761
+    ],
+    "profiles": 37,
+    "row_width_px": 27.080161763433864,
+    "across_width_px": 18.30033467978666,
+    "past_outer_edge_cm": 11.549932053922719,
+    "past_if_point_1px_higher_cm": 11.039995361647879,
+    "past_bound_from_ball_size_cm": 12.371092599548453,
+    "beyond_needed_cm": 0.40993205392271825,
+    "line_method": "box",
+    "width_cm": 12.0
+   }
+  },
+  {
+   "frames": [
+    2311,
+    2337
+   ],
+   "median_cm": 10.332059916683136,
+   "shown": 2319,
+   "fit": {
+    "shows": 2319,
+    "ball": {
+     "centre": [
+      267.01979141796573,
+      508.048441571076
+     ],
+     "radius_px": 24.715715124681278,
+     "rays": 70,
+     "inliers": 44,
+     "outline_rms_px": 0.4181376488772719
+    },
+    "point_under": [
+     267.01979141796573,
+     532.7641566957573
+    ],
+    "outer_edge": [
+     -359.66143596852373,
+     1.219869992756811,
+     0.6807030866304882
+    ],
+    "inner_edge": [
+     -375.84998361173757,
+     1.300879760119267,
+     0.7797552545191159
+    ],
+    "profiles": 37,
+    "row_width_px": 26.970552749764465,
+    "across_width_px": 18.35704349301147,
+    "past_outer_edge_cm": 10.332059916683136,
+    "past_if_point_1px_higher_cm": 9.818795628335462,
+    "past_bound_from_ball_size_cm": 10.335108052709892,
+    "beyond_needed_cm": -0.8079400833168648,
+    "line_method": "box",
+    "width_cm": 12.0
+   }
+  }
+ ],
+ "post": [
+  [
+   1091.0,
+   205.0
+  ],
+  [
+   1091.0,
+   293.0
+  ]
+ ]
+}

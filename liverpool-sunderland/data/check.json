@@ -1,0 +1,28 @@
+{
+ "about": "The independent measurement of the main camera, written separately with its own code (check/, 3 December 2026): how far the ball's centre was past the touchline's outer edge, in cm, per main-camera frame, on its k1 camera with the centre at 11 cm (past_outer_fit in data/check/main_final.json). Its figure for frame 379 is 15.4 cm (k0 15.41, k1 15.46), give or take 0.9.",
+ "at_379": 15.4,
+ "error": 0.9,
+ "frames": {
+  "370": -13.1,
+  "371": -9.3,
+  "372": -4.7,
+  "373": -0.1,
+  "374": 3.2,
+  "375": 4.7,
+  "376": 5.8,
+  "377": 8.7,
+  "378": 11.5,
+  "379": 15.5,
+  "380": 14.0,
+  "381": 9.2,
+  "382": 4.1,
+  "383": -0.2,
+  "384": -4.9,
+  "385": -10.6,
+  "386": -14.7,
+  "387": -17.9,
+  "388": -22.3,
+  "389": -26.0,
+  "390": -30.3
+ }
+}
