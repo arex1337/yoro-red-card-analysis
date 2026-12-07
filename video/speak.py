@@ -28,8 +28,10 @@ service is the text of the spoken lines, the voice, the model and the settings.
 
 How an answer becomes the film's sound. The service's times say where each paragraph lies in the sound of its
 part: the paragraphs are cut apart at the widest silence between the last word of one and the first word of the
-next, and laid on the film's clock with the film's own silences between them (--gap: 0.6 s, 0.35 s in the Short),
-each with a little of what surrounds it. --gap, --pace, --level and --plain mean what they mean in voice.py fit.
+next (looking a little further back where the service puts that last word late), and laid on the film's clock with
+the film's own silences between them (--gap: 0.6 s, 0.35 s in the Short), each with a little of what surrounds it.
+A sound that the end of an answer breaks off is left out first. --gap, --pace, --level and --plain mean what they
+mean in voice.py fit.
 
 A second pair of ears, as for a recording. A voice model can leave a word out, say one twice or add a sound that
 is in no script, and the times it reports are its own account. So on Windows the speech recogniser the system
@@ -75,6 +77,8 @@ PAD = 0.5                     # silence put before and after an answer, so that 
 SLACK = 0.25                  # how far after the moment the service gives a word its sound may be found to begin
 STRAY = 0.6                   # sound this long before a paragraph's first word or after its last is named in the report
 AGREE = 0.6                   # a word the recogniser puts further than this from the service's time for it was not heard
+QUIET = -80.0                 # dBFS: a millisecond of an answer quieter than this is silence (see `finished`)
+BROKEN = (0.05, 0.05)         # the longest sound at an answer's very end taken as broken off, and the silence before it
 SECRET = re.compile(r"sk_[A-Za-z0-9]+")
 
 
@@ -187,27 +191,58 @@ def answer_for(args, stem: str, text: str, settings: dict | None, kept: Path, af
 
 
 # ------------------------------------------------------------------------------------- an answer, cut into paragraphs
+def finished(samples: np.ndarray) -> tuple[np.ndarray, float]:
+    """An answer less a sound that the end of its stream broke off, and how long that sound was (0.0 for none). The
+    fourth film's part 6 ends 8 ms into a sound that rises to -37 dBFS, 0.1 s after its last word has died away: the
+    room kept after its last paragraph ran into it, and the jump to the silence laid after it was a click in the film
+    (7 December 2026). So a sound at an answer's very end, no longer than BROKEN[0] and after at least BROKEN[1] of
+    silence, is left out. An answer that ends in silence, or in a longer sound, is kept whole."""
+    step, longest, before = RATE // 1000, round(BROKEN[0] * 1000), round(BROKEN[1] * 1000)
+    count, width = len(samples) // step, longest + before + 1
+    if count < width:
+        return samples, 0.0
+    tail = samples[(count - width) * step:count * step].astype(np.float64).reshape(width, step)
+    loud = 20.0 * np.log10(np.sqrt(np.mean(tail ** 2, axis=1)) + 1e-12) > QUIET
+    ends = 0                                             # the loud milliseconds the answer ends in
+    while ends < width and loud[width - 1 - ends]:
+        ends += 1
+    if not ends or ends > longest or loud[width - ends - before:width - ends].any():
+        return samples, 0.0
+    keep = (count - ends) * step
+    return samples[:keep], (len(samples) - keep) / RATE
+
+
 def share(runs: list[tuple[float, float]], firsts: list[float], lasts: list[float]):
     """Which runs of sound hold which paragraph of a part: the runs, for each paragraph the index of its last run,
-    and True for a paragraph that follows the one before it without any silence. Two paragraphs are parted at the
-    widest silence that lies after the moment the earlier one's last word starts and ends by the moment the later
-    one's first word starts (or SLACK after it). Where there is none, the run both are in is split at that word."""
-    runs, ends, joined, low = list(runs), [], [False] * len(firsts), 0
+    and for each paragraph what the report should say of how it was parted from the one before ("" for nothing).
+    Two paragraphs are parted at the widest silence that lies after the moment the earlier one's last word starts
+    and ends by the moment the later one's first word starts (or SLACK after it). The service can put a last word
+    later than it was said: the fourth film's "hidden." (4.3) ended at 58.14 s, before a pause of 0.75 s, and the
+    service has it start at 58.32, so the pause lay inside the word by its account and 4.4 was cut 40 ms into its
+    first word (7 December 2026). So where no silence lies there, one is looked for from AGREE before that word.
+    Where there is still none, the run both are in is split at the later one's first word."""
+    runs, ends, parted, low = list(runs), [], [""] * len(firsts), 0
     for order in range(len(firsts) - 1):
         after, before = lasts[order], firsts[order + 1]
-        between = [index for index in range(low, len(runs) - 1) if runs[index][1] > after and runs[index + 1][0] <= before + SLACK]
+        for back in (0.0, AGREE):
+            between = [index for index in range(low, len(runs) - 1)
+                       if runs[index][1] > after - back and runs[index + 1][0] <= before + SLACK]
+            if between:
+                break
         if between:
             last = max(between, key=lambda index: runs[index + 1][0] - runs[index][1])
+            if back:
+                parted[order + 1] = "parted from the paragraph before at a silence that the service's times put inside its last word"
         else:
             last = max([index for index in range(low, len(runs)) if runs[index][0] <= before] or [low])
             a, b = runs[last]
             at = min(max(before - 0.01, a + 0.02), b - 0.02)
             runs[last:last + 1] = [(a, at), (at, b)]
-            joined[order + 1] = True
+            parted[order + 1] = "NO SILENCE BEFORE IT: it was cut from the paragraph before inside the sound"
         ends.append(last)
         low = last + 1
     ends.append(len(runs) - 1)
-    return runs, ends, joined
+    return runs, ends, parted
 
 
 def names(parts) -> list[tuple[str, str, int]]:
@@ -299,7 +334,7 @@ def main() -> int:
         if not saved.get("alignment"):
             raise SystemExit(f"{stem}: the service sent the sound without the times of its characters")
         sent += saved["characters"] if new else 0
-        samples = decode(file)
+        samples, broken = finished(decode(file))
         pad = np.zeros(int(PAD * RATE), dtype=np.float32)
         sound = listen(np.concatenate([pad, samples, pad]))
         starts, ends = moments(text, saved["alignment"])
@@ -311,7 +346,7 @@ def main() -> int:
         firsts = [next(moment for moment in row if moment is not None) for row in said]
         lasts = [next(moment for moment in reversed(row) if moment is not None) for row in said]
         used = [sound.runs[index] for take in sound.takes for index in take]     # a noise on its own is left out
-        runs, last_run, joined = share(used, firsts, lasts)
+        runs, last_run, parted = share(used, firsts, lasts)
         first_run = [0] + [index + 1 for index in last_run[:-1]]
         rate = sum(weight(paragraph.text) for paragraph in paragraphs) / sum(b - a for a, b in runs)
         words, home = spoken_words(paragraphs)
@@ -341,8 +376,8 @@ def main() -> int:
         for order, paragraph in enumerate(paragraphs):
             mine, letters = runs[first_run[order]:last_run[order] + 1], [row[1] for row in rows[order]]
             by_ear, unsure, notes = False, (), []
-            if joined[order]:
-                notes.append("NO SILENCE BEFORE IT: it was cut from the paragraph before inside the sound")
+            if parted[order]:
+                notes.append(parted[order])
             end = next(moment for moment in reversed(done[order]) if moment is not None)
             if firsts[order] - mine[0][0] > STRAY:
                 notes.append(f"{firsts[order] - mine[0][0]:.1f} s of sound before its first word")
@@ -378,7 +413,7 @@ def main() -> int:
                       runs[last_run[order] + 1][0] if last_run[order] + 1 < len(runs) else len(sound.samples) / RATE)
             takes[paragraph.key] = (number, cut(paragraph, rows[order], mine, times, taken, around, rate, notes, by_ear, unsure))
         heard[number] = sound
-        facts[number] = {"saved": saved, "file": file, "new": new, "seconds": len(samples) / RATE}
+        facts[number] = {"saved": saved, "file": file, "new": new, "seconds": len(samples) / RATE, "broken": broken}
 
     spans, starts, clock, raw, gains = lay(args.script, short, parts, takes, heard, gap, args.pace)
     write_wav(out / "narration_raw.wav", raw)
@@ -421,7 +456,8 @@ def main() -> int:
         mine = [takes[paragraph.key][1] for paragraph in paragraphs]
         report.append(f"\npart {number}: {fact['file'].name}, {stamp(fact['seconds'])} long, made {fact['saved']['made']} (seed {fact['saved']['seed']}). "
                       f"{sum(paragraph.words for paragraph in paragraphs) / sum(item.seconds for item in mine) * 60.0:.0f} words a minute; "
-                      f"level moved by {gains[number]:+.1f} dB.")
+                      f"level moved by {gains[number]:+.1f} dB."
+                      + (f" Its sound ended {fact['broken'] * 1000:.0f} ms into a new sound, which was left out." if fact["broken"] else ""))
         for paragraph, item in zip(paragraphs, mine):
             flags = []
             if abs(item.off) > 2.0:

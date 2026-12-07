@@ -29,6 +29,11 @@ PART = re.compile(r"### (\d+)\. (.+?)(?: \(.*\))?\s*$")
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
         "seventeen eighteen nineteen").split()
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+# Words the voice says otherwise than they are written; the captions and cards keep the written word. "CAS": the
+# fourth film's first take spelt it out, "C, A, S", and the owner wants one word that rhymes with "pass" (6 December
+# 2026).
+SAID = {"CAS": "Cass"}
+SAYING = re.compile(r"\b(?:" + "|".join(map(re.escape, SAID)) + r")\b")
 
 
 @dataclass
@@ -56,12 +61,26 @@ def number(value: int) -> str:
     return number(value // 1_000_000) + " million" + (" " + number(value % 1_000_000) if value % 1_000_000 else "")
 
 
+def year(value: int) -> str:
+    """A year as it is said in Britain: "twenty twenty six", "two thousand and nine", "nineteen oh five"."""
+    century, rest = divmod(value, 100)
+    if 2000 <= value < 2010:
+        return "two thousand" + (" and " + ONES[rest] if rest else "")
+    if not rest:
+        return number(century) + " hundred"
+    return number(century) + (" oh " + ONES[rest] if rest < 10 else " " + number(rest))
+
+
 def spoken(text: str) -> str:
-    """The text with its figures written out as they are said: "1.9" is "one point nine"."""
+    """The text as it is said: its figures written out ("1.9" is "one point nine") and the words in SAID respelt. The
+    scripts write thousands with a comma ("7,000"), so four digits without one, 1100 to 2099, are a year: "2020" is
+    "twenty twenty" (the fourth film's years went as "two thousand twenty" before this rule, 6 December 2026)."""
     def figure(match):
         whole, _, part = match.group(0).replace(",", "").partition(".")
+        if not part and len(match.group(0)) == 4 and 1100 <= int(whole) < 2100:
+            return year(int(whole))
         return number(int(whole)) + (" point " + " ".join(ONES[int(digit)] for digit in part) if part else "")
-    return FIGURE.sub(figure, text)
+    return SAYING.sub(lambda match: SAID[match.group(0)], FIGURE.sub(figure, text))
 
 
 def weight(text: str) -> int:

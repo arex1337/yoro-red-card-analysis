@@ -11,6 +11,14 @@ happened; and the code for both. It holds no footage.
 The workings for a second incident, Yoro on Schade (Manchester United v Brentford, Old Trafford, 28 November
 2026), are in [`schade/`](schade/), behind [the second video](https://www.youtube.com/watch?v=-EgwqxHSzXU).
 
+The workings for a third incident, whether the ball went out before Liverpool's opener against Sunderland (Anfield,
+2 December 2026), are in [`liverpool-sunderland/`](liverpool-sunderland/), behind
+[the third video](https://www.youtube.com/watch?v=TGzw5U4jt-g).
+
+The workings behind [the fourth video](https://www.youtube.com/watch?v=DsWexDfbKJQ), on why Manchester City's two
+verdicts differ (the Court of Arbitration for Sport in 2020, the Premier League's Commission in 2026), are in
+[`city-proof/`](city-proof/).
+
 ## The finding
 
 - **Not fouled, Isak's body would have been about 1.9 m from the ball when Lammens' gloves reached it.** In 95%
@@ -283,8 +291,8 @@ an issue.
 ## Licence
 
 - The code is under the MIT licence: see [LICENSE](LICENSE).
-- The data in `data/` and `schade/data/`, and the text of this file, of `METHOD.md` and of `schade/README.md`, are
-  under
+- The data in `data/`, `schade/data/` and `liverpool-sunderland/data/`, and the text of this file, of `METHOD.md`,
+  of `schade/README.md`, of `liverpool-sunderland/README.md` and of `city-proof/README.md`, are under
   [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
   You may copy, change and republish them, also commercially, if you credit the author named in
   [LICENSE](LICENSE), link to this repository and say if you changed them.
