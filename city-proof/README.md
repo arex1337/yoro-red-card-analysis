@@ -12,8 +12,10 @@ code that draws it. Every picture in the video is drawn by that code. It uses no
 none.
 
 **The decision and its pages.** The decision is the PDF the league published on 6 December 2026,
-`Full-decision-of-independent-Commission-regarding-MCFC-with-appendices-dated-18.09.26-Redacted.pdf`, 958 pages. A
-page here is the PDF's own page, as a PDF reader counts it: "p. 335" is its 335th page. The decision's printed page numbers start again in
+`Full-decision-of-independent-Commission-regarding-MCFC-with-appendices-dated-18.09.26-Redacted.pdf`, 958 pages. That
+evening the league replaced it with `Full-decision-of-independent-Commission-regarding-MCFC-dated-2026.09.18.pdf`,
+which adds the panel's names. Checked on 7 December, the rest of its text is the same, so every page and claim below
+holds for both. A page here is the PDF's own page, as a PDF reader counts it: "p. 335" is its 335th page. The decision's printed page numbers start again in
 each appendix, so they do not match these. "Core" is the decision before its appendices (pp. 1-39), "para" a numbered
 paragraph and "fn" a footnote. Every page below was checked against the PDF's text on 6 December 2026.
 
