@@ -19,6 +19,10 @@ The workings behind [the fourth video](https://www.youtube.com/watch?v=DsWexDfbK
 verdicts differ (the Court of Arbitration for Sport in 2020, the Premier League's Commission in 2026), are in
 [`city-proof/`](city-proof/).
 
+The workings behind [the fifth video](https://www.youtube.com/watch?v=drI3zloYcw4), on what is still blacked out in
+the Commission's full decision on Manchester City, published by the Premier League on 6 December 2026, are in
+[`city-redactions/`](city-redactions/).
+
 ## The finding
 
 - **Not fouled, Isak's body would have been about 1.9 m from the ball when Lammens' gloves reached it.** In 95%
@@ -292,7 +296,8 @@ an issue.
 
 - The code is under the MIT licence: see [LICENSE](LICENSE).
 - The data in `data/`, `schade/data/` and `liverpool-sunderland/data/`, and the text of this file, of `METHOD.md`,
-  of `schade/README.md`, of `liverpool-sunderland/README.md` and of `city-proof/README.md`, are under
+  of `schade/README.md`, of `liverpool-sunderland/README.md`, of `city-proof/README.md` and of
+  `city-redactions/README.md`, are under
   [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
   You may copy, change and republish them, also commercially, if you credit the author named in
   [LICENSE](LICENSE), link to this repository and say if you changed them.
